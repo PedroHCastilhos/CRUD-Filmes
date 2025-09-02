@@ -1,6 +1,6 @@
 let films = []
 
-const listAll = () => films;
+const listAll = () => films
 
 const searchById = (id) => films.find(f => f.id === id);
 
@@ -10,7 +10,7 @@ const add = (film) => {
     return film
 }
 
-const update = (id, updateData) => {
+const updateFilm = (id, updateData) => {
     const film = searchById(id)
     if(!film) {
         return null
@@ -35,10 +35,22 @@ const exclude = (id) => {
     return true
 }
 
+const updateAttribute = (id, updateData) => {
+    const film = searchById(id)
+
+    if(!film ) {
+        return null
+    } 
+    
+    Object.assign(film, updateData)
+    return film
+}
+
 module.exports = {
     listAll, 
     searchById,
     add,
-    update,
-    exclude
+    updateFilm,
+    exclude,
+    updateAttribute
 }

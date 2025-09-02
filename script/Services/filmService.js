@@ -1,4 +1,4 @@
-const filmRepository = require('../repositories/filmRepository')
+const filmRepository = require('../Repositories/filmRepository')
 
 const listAllFilms = () => filmRepository.listAll()
 
@@ -7,16 +7,21 @@ const createFilm = (data) => {
 }
 
 const updateFilm = (id, data) => {
-    return filmRepository.update(id, data)
+    return filmRepository.updateFilm(id, data)
 }
 
-const deleteFilm = (id, dados) => {
+const deleteFilm = (id) => {
     return filmRepository.exclude(id)
+}
+
+const updateAttribute = (id, data) => {
+    return filmRepository.updateAttribute(id, data)
 }
 
 module.exports = {
     listAllFilms,
     createFilm,
     updateFilm,
-    deleteFilm
+    deleteFilm,
+    updateAttribute
 }

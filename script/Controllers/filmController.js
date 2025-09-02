@@ -1,6 +1,6 @@
 const filmService = require('../Services/filmService')
 
-const listAllFilms = (req, res) => {
+const listAllFilms = (res) => {
     res.json(filmService.listAllFilms())
 }
 
@@ -31,9 +31,21 @@ const deleteFilm = (req, res) => {
     res.json(`Filme com id ${id} foi deletado com sucesso`)
 }
 
+const updateAttribute = (req, res) => {
+    const id = parseInt(req.params.id)
+    const updateAttribute = filmService.updateAttribute(id, req.body)
+
+    if(!updateAttribute) {
+        return res.status(404).json('Filme não encontrado')
+    }
+
+    res.json(updateAttribute)
+}
+
 module.exports = {
     listAllFilms,
     createFilm,
     updateFilm,
-    deleteFilm
+    deleteFilm,
+    updateAttribute
 }
